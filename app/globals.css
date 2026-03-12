@@ -1,0 +1,263 @@
+:root {
+  color-scheme: light;
+  --bg: #f4efe6;
+  --panel: rgba(255, 251, 245, 0.78);
+  --panel-border: rgba(74, 54, 34, 0.12);
+  --text: #1f1a17;
+  --muted: #685b4f;
+  --accent: #bf5b31;
+  --accent-deep: #8f3d1c;
+  --shadow: 0 30px 80px rgba(74, 54, 34, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background:
+    radial-gradient(circle at top left, rgba(191, 91, 49, 0.22), transparent 30%),
+    radial-gradient(circle at top right, rgba(88, 138, 122, 0.18), transparent 24%),
+    linear-gradient(180deg, #fcf8f3 0%, var(--bg) 100%);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.shell {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 4rem 0 5rem;
+}
+
+.hero {
+  padding: 1rem 0 2rem;
+}
+
+.eyebrow,
+.resultsLabel,
+.hint {
+  margin: 0;
+  color: var(--muted);
+  font-family: "Trebuchet MS", sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.76rem;
+}
+
+.hero h1,
+.results h2 {
+  margin: 0.5rem 0 0;
+  font-size: clamp(3rem, 7vw, 5.6rem);
+  line-height: 0.95;
+  font-weight: 600;
+}
+
+.lede {
+  max-width: 40rem;
+  margin: 1.25rem 0 0;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.panel {
+  padding: 1.4rem;
+  border: 1px solid var(--panel-border);
+  border-radius: 28px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.scanner {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.label,
+.sortControl span {
+  font-family: "Trebuchet MS", sans-serif;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.scannerRow,
+.resultsHeader,
+.resultsActions {
+  display: flex;
+  gap: 1rem;
+}
+
+.scannerRow {
+  align-items: center;
+}
+
+.input,
+.sortControl select {
+  border: 1px solid rgba(74, 54, 34, 0.18);
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--text);
+  border-radius: 16px;
+  min-height: 56px;
+  padding: 0 1rem;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+}
+
+.primaryButton,
+.secondaryButton,
+.swatchCard {
+  border: none;
+  border-radius: 16px;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease;
+}
+
+.primaryButton,
+.secondaryButton {
+  min-height: 56px;
+  padding: 0 1.2rem;
+  cursor: pointer;
+}
+
+.primaryButton {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-deep) 100%);
+  color: white;
+  box-shadow: 0 14px 34px rgba(191, 91, 49, 0.24);
+}
+
+.secondaryButton {
+  background: rgba(31, 26, 23, 0.08);
+  color: var(--text);
+}
+
+.primaryButton:hover,
+.secondaryButton:hover,
+.swatchCard:hover {
+  transform: translateY(-2px);
+}
+
+.primaryButton:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.error {
+  margin: 1rem 0 0;
+  padding: 0.85rem 1rem;
+  border-radius: 16px;
+  background: rgba(143, 61, 28, 0.1);
+  color: var(--accent-deep);
+}
+
+.results {
+  margin-top: 2rem;
+  display: grid;
+  gap: 1.4rem;
+}
+
+.resultsHeader {
+  justify-content: space-between;
+  align-items: end;
+}
+
+.resultsMeta {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+}
+
+.resultsActions {
+  align-items: center;
+}
+
+.sortControl {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.paletteGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.swatchCard {
+  display: grid;
+  gap: 0.9rem;
+  padding: 0.9rem;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.64);
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(74, 54, 34, 0.08);
+}
+
+.swatch {
+  display: block;
+  width: 100%;
+  min-height: 118px;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px rgba(31, 26, 23, 0.08);
+}
+
+.swatchInfo {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.swatchInfo strong {
+  font-family: "Trebuchet MS", sans-serif;
+  font-size: 1rem;
+}
+
+.swatchInfo span,
+.copyState {
+  color: var(--muted);
+}
+
+@media (max-width: 780px) {
+  .shell {
+    width: min(100% - 1rem, 1120px);
+    padding-top: 2rem;
+  }
+
+  .panel {
+    padding: 1rem;
+    border-radius: 22px;
+  }
+
+  .scannerRow,
+  .resultsHeader,
+  .resultsActions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .primaryButton,
+  .secondaryButton,
+  .input,
+  .sortControl select {
+    width: 100%;
+  }
+
+  .hero h1,
+  .results h2 {
+    line-height: 1;
+  }
+}
